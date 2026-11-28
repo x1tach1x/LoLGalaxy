@@ -1,16 +1,16 @@
 # LaneLock data collector
 
-Games counted so far, by game version: 16.21: 3,412, 16.22: 163,650, 16.23: 124,729.
+Games counted so far, by game version: 16.21: 3,412, 16.22: 163,728, 16.23: 152,452.
 
 ## Version 16.23
 
-- 124,729 games (euw1: 43,564, kr: 46,808, na1: 34,357)
-- 22,538 lane matchups seen: 2,970 with 50+ games, 633 with 200+, 23 with 1,000+
+- 152,452 games (euw1: 53,418, kr: 57,370, na1: 41,664)
+- 23,885 lane matchups seen: 3,384 with 50+ games, 853 with 200+, 44 with 1,000+
 
 ## Version 16.22
 
-- 163,650 games (euw1: 57,184, kr: 57,936, na1: 48,530)
-- 24,374 lane matchups seen: 3,508 with 50+ games, 914 with 200+, 54 with 1,000+
+- 163,728 games (euw1: 57,212, kr: 57,947, na1: 48,569)
+- 24,375 lane matchups seen: 3,510 with 50+ games, 915 with 200+, 54 with 1,000+
 
 ## Version 16.21
 
@@ -19,34 +19,34 @@ Games counted so far, by game version: 16.21: 3,412, 16.22: 163,650, 16.23: 124,
 
 ## Compared with the game's current numbers (LoLalytics, patch 26.22, Emerald+)
 
-Matchups with 100+ of our games that the game also has: 1,216.
+Matchups with 100+ of our games that the game also has: 1,441.
 
-- Correlation: 0.42 (1.00 would be identical)
-- Average difference: 3.22 win-rate points
+- Correlation: 0.40 (1.00 would be identical)
+- Average difference: 3.24 win-rate points
 - Same favourite in 70% of matchups that aren't close to even
 
 Biggest disagreements among matchups with 400+ of our games (smaller samples are mostly noise):
 
 | Lane | Matchup | Ours | Current | Our games |
 |---|---|---|---|---|
-| adc | Yunara vs Zeri | 50.7% | 42.3% | 749 |
-| mid | Ahri vs Syndra | 58.1% | 51.2% | 626 |
-| adc | Ezreal vs Jinx | 52.6% | 46.1% | 715 |
-| mid | Akali vs Galio | 40.4% | 46.7% | 448 |
-| support | Karma vs Thresh | 42.2% | 48.4% | 649 |
-| mid | Orianna vs Twisted Fate | 52.1% | 45.9% | 409 |
-| support | Blitzcrank vs Leona | 53.0% | 46.9% | 545 |
-| support | Nautilus vs Seraphine | 53.8% | 47.7% | 407 |
-| adc | Corki vs Xayah | 51.9% | 45.9% | 653 |
-| top | Jax vs Olaf | 54.3% | 48.6% | 449 |
+| adc | Yunara vs Zeri | 50.4% | 42.3% | 907 |
+| adc | Corki vs Jinx | 55.6% | 47.8% | 417 |
+| jungle | Hecarim vs Qiyana | 50.2% | 57.9% | 452 |
+| top | Jax vs Olaf | 55.3% | 48.6% | 552 |
+| adc | Corki vs Xayah | 52.5% | 45.9% | 813 |
+| mid | Ahri vs Syndra | 57.7% | 51.2% | 737 |
+| mid | Galio vs Yone | 53.6% | 47.5% | 401 |
+| support | Nautilus vs Seraphine | 53.8% | 47.7% | 485 |
+| support | Karma vs Leona | 41.8% | 47.8% | 438 |
+| adc | Ezreal vs Jinx | 52.1% | 46.1% | 846 |
 
 ## Best champions by role (16.23, regularly played picks only)
 
-- **top:** Poppy 52.8% (1,492), Warwick 52.8% (1,756), Tryndamere 52.1% (3,175), Darius 52.0% (6,444), Fiora 52.0% (6,469)
-- **jungle:** Udyr 53.5% (2,257), Nidalee 53.1% (6,555), Shaco 52.6% (4,588), Zyra 52.4% (4,078), Zac 52.0% (3,203)
-- **mid:** Zoe 53.2% (4,126), Vel'Koz 53.1% (1,556), Ekko 52.5% (6,950), Annie 52.5% (3,270), Riven 52.4% (1,255)
-- **adc:** Vel'Koz 56.0% (2,199), Aurelion Sol 54.4% (1,376), Yasuo 53.3% (2,654), Hwei 53.1% (1,881), Karthus 52.6% (1,901)
-- **support:** Galio 52.7% (1,937), Elise 52.4% (2,097), Maokai 52.3% (2,420), Alistar 52.2% (14,241), Rell 52.0% (8,496)
+- **top:** Poppy 52.5% (1,835), Warwick 52.3% (2,046), Fiora 52.3% (8,020), Camille 52.2% (9,679), Tryndamere 51.8% (3,912)
+- **jungle:** Nidalee 52.8% (8,070), Udyr 52.6% (2,700), Shaco 52.4% (5,526), Zyra 52.4% (5,073), Ivern 52.2% (2,611)
+- **mid:** Vel'Koz 53.2% (1,896), Annie 52.9% (4,040), Zoe 52.8% (5,119), Riven 52.0% (1,561), Ekko 52.0% (8,484)
+- **adc:** Vel'Koz 56.3% (2,693), Hwei 53.4% (2,296), Yasuo 53.2% (3,263), Aurelion Sol 53.0% (1,727), Karthus 53.0% (2,383)
+- **support:** Elise 52.5% (2,543), Alistar 52.4% (17,705), Galio 52.3% (2,403), Rell 52.2% (10,384), Maokai 51.7% (2,934)
 
 To use this data in the game: `python3 tools/update_data.py --matchups <state>/rows-16.23.txt --source "Riot API, patch 26.23, Emerald+"`
 Only do this once LaneLock has an approved production API key.
