@@ -13,9 +13,11 @@
     {id: "matchups", name: "Who wins the lane?", href: "/matchups/", desc: "Pick the winner of five matchups, one per lane.",
      status(){ const r = read("wwl:daily:" + today()), s = r && r.n === 5 ? r : null, n = count(s && s.answers);
        return n >= 5 ? {done: true, text: `You scored ${right(s.answers)}/5 today`} : {done: false, started: n > 0, text: n ? `${n} of 5 answered today` : "Five matchups are ready"}; }},
-    {id: "teams", name: "Who wins the game?", href: "/teams/", desc: "Two full teams. Pick the one that wins.",
-     status(){ const r = read("wwg:daily:" + today()), s = r && r.n === 3 ? r : null, n = count(s && s.answers);
-       return n >= 3 ? {done: true, text: `You scored ${right(s.answers)}/3 today`} : {done: false, started: n > 0, text: n ? `${n} of 3 answered today` : "Three games are ready"}; }},
+    {id: "guess", name: "Guess the champion", href: "/guess/", desc: "Name the champion from their lore and facts.",
+     status(){ const s = read("gtc:daily:" + today()), n = count(s && s.guesses);
+       if (s && s.solved) return {done: true, text: `Solved in ${n} of 6 today`};
+       if (n >= 6) return {done: true, text: "Not solved today"};
+       return {done: false, started: n > 0, text: n ? `${n} of 6 guesses used today` : "Today's champion is waiting"}; }},
     {id: "counter", name: "Counter pick", href: "/counter/", desc: "Counter five enemies, one per lane.",
      status(){ const s = read("cp:daily:" + today()), n = count(s && s.picks), pts = Math.max(0, Math.floor(Number(s && s.score) || 0));
        return n >= 5 ? {done: true, text: `You scored ${pts}/500 today`} : {done: false, started: n > 0, text: n ? `${n} of 5 rounds played today` : "Five enemies are waiting"}; }}
@@ -35,12 +37,12 @@
   const ICON = {
     draft: `<svg class="pz-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E7B53C" stroke="#0F1D2C" stroke-width="1.5"/><path d="M9 11V9.2a3 3 0 0 1 6 0V11" fill="none" stroke="#1a1405" stroke-width="1.8" stroke-linecap="round"/><rect x="7.6" y="10.6" width="8.8" height="6.6" rx="1.6" fill="#1a1405"/></svg>`,
     matchups: `<svg class="pz-ic" viewBox="0 0 30 24" aria-hidden="true"><circle cx="9.5" cy="12" r="8" fill="#1C3249" stroke="#4EA1DF" stroke-width="2.4"/><circle cx="20.5" cy="12" r="8" fill="#1C3249" stroke="#E35B4F" stroke-width="2.4"/></svg>`,
-    teams: `<svg class="pz-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a11 11 0 0 0 0 22z" fill="#4EA1DF"/><path d="M12 1a11 11 0 0 1 0 22z" fill="#E35B4F"/><circle cx="12" cy="12" r="11" fill="none" stroke="#0F1D2C" stroke-width="1.5"/></svg>`,
+    guess: `<svg class="pz-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1C3249" stroke="#E7B53C" stroke-width="2"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.6" fill="none" stroke="#E7B53C" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.35" fill="#E7B53C"/></svg>`,
     counter: `<svg class="pz-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#E7B53C" stroke="#0F1D2C" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="#1a1405" stroke-width="2"/><path d="M12 4.5v4M12 15.5v4M4.5 12h4M15.5 12h4" stroke="#1a1405" stroke-width="2" stroke-linecap="round"/></svg>`
   };
 
   // A row of all four puzzles at the top of each puzzle page, so you can switch at any point.
-  const SHORT = {draft: "Draft", matchups: "Who wins the lane?", teams: "Who wins the game?", counter: "Counter pick"};
+  const SHORT = {draft: "Draft", matchups: "Who wins the lane?", guess: "Guess the champion", counter: "Counter pick"};
   function switcherHTML(currentId){
     return GAMES.map(g => {
       const s = g.status(), cur = g.id === currentId;

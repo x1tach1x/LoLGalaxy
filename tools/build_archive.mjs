@@ -24,6 +24,9 @@ function loadBrowserScript(rel){ const ctx = {window: {}, Math, Date, Object, Ar
 const WWL = loadBrowserScript("matchups/daily.js").WWL;
 const TeamsDaily = loadBrowserScript("teams/daily.js").TeamsDaily;
 const CounterDaily = loadBrowserScript("counter/daily.js").CounterDaily;
+const GuessDaily = loadBrowserScript("guess/daily.js").GuessDaily;
+const GUESS = json("guess/data.json");
+const GUESS_FROM = GuessDaily.LAUNCH;   // "Guess the champion" replaced "Who wins the game?" on this day
 const MU = json("matchups/data.json"), TEAMS = json("teams/games.json"), CP = json("counter/data.json");
 const E = loadEngine();
 
@@ -71,8 +74,13 @@ async function dayPage(d, prev, next){
     return `<tr><td>${LANE[q.role]}</td><td class="c">${champ(win)}</td><td>beats ${esc(lose)}: ${wr.toFixed(1)}% in ${fmt(q.games)} games</td><td>${BAND[q.band]}</td></tr>`;
   }).join("");
 
-  // Who wins the game?
-  const games = TeamsDaily.daily(TEAMS, d).map((g, k) => {
+  // Guess the champion (from its launch day), otherwise Who wins the game?
+  const guessed = d >= GUESS_FROM ? GuessDaily.daily(GUESS, d) : null;
+  const guessHTML = guessed ? `
+    <h2>Guess the champion #${GuessDaily.dailyNumber(d)}</h2>
+    <p>The champion was <strong>${esc(guessed.name)}</strong>, ${esc(guessed.title)}. These were the six clues, from hardest to easiest:</p>
+    <ol>${GuessDaily.clues(guessed).map(c => `<li><strong>${esc(c.label)}:</strong> ${esc(c.text.replace(/▢▢▢/g, "_____"))}</li>`).join("")}</ol>` : "";
+  const games = guessed ? "" : TeamsDaily.daily(TEAMS, d).map((g, k) => {
     const winner = g.p > 50 ? "Blue" : "Red", pct = Math.max(g.p, 100 - g.p);
     return `<h3>Game ${k + 1} (${BAND[g.band].toLowerCase()}): ${winner} wins ${pct}% of the time</h3>
       <p class="teams"><span class="blue">Blue (${esc(g.styles[0])} comp):</span> ${g.blue.map(esc).join(", ")}<br>
@@ -87,7 +95,7 @@ async function dayPage(d, prev, next){
   }).join("");
 
   const title = `LaneLock answers for ${longDate(d)}`;
-  const desc = `Answers and explanations for every LaneLock puzzle on ${shortDate(d)}: the Draft against ${ROLES.map(r => enemy[r]).join(", ")}, lane and 5v5 matchups, and the best counter picks.`;
+  const desc = `Answers and explanations for every LaneLock puzzle on ${shortDate(d)}: the Draft against ${ROLES.map(r => enemy[r]).join(", ")}, lane matchups, ${guessed ? "the mystery champion" : "5v5 games"} and the best counter picks.`;
   const nav = `<p class="daynav">${prev ? `<a href="/archive/${prev}/">← ${navDate(prev)}</a>` : "<span></span>"}<a href="/archive/">All days</a>${next ? `<a href="/archive/${next}/">${navDate(next)} →</a>` : "<span></span>"}</p>`;
   return page({title, desc, url: `/archive/${d}/`, body: `
     <h1>LaneLock answers: ${esc(midDate(d))}</h1>
@@ -104,9 +112,9 @@ async function dayPage(d, prev, next){
     <p>The champion that won each matchup more often in ranked games:</p>
     <table><thead><tr><th>Lane</th><th>Winner</th><th>Result</th><th>Level</th></tr></thead><tbody>${lane}</tbody></table>
 
-    <h2>Who wins the game? #${TeamsDaily.dailyNumber(d)}</h2>
+    ${guessHTML || `<h2>Who wins the game? #${TeamsDaily.dailyNumber(d)}</h2>
     <p>Each game was simulated with LaneLock's match model, the same one that scores the Draft. The biggest reasons the favourite won:</p>
-    ${games}
+    ${games}`}
 
     <h2>Counter pick #${CounterDaily.dailyNumber(d)}</h2>
     <p>The best counter to each enemy, by win rate against them in that lane:</p>
@@ -122,7 +130,7 @@ function indexPage(days){
     const enemy = dailyEnemy(d);
     return `<li><a href="/archive/${d}/">${longDate(d)}</a><span class="muted"> Draft #${draftNumber(d)} against ${ROLES.map(r => esc(enemy[r])).join(", ")}</span></li>`;
   }).join("");
-  return page({title: "LaneLock answer archive", desc: "Answers and explanations for every past LaneLock puzzle: the Draft, Who wins the lane?, Who wins the game? and Counter pick.", url: "/archive/", body: `
+  return page({title: "LaneLock answer archive", desc: "Answers and explanations for every past LaneLock puzzle: the Draft, Who wins the lane?, Guess the champion and Counter pick.", url: "/archive/", body: `
     <h1>Answer archive</h1>
     <p class="lede">Answers and explanations for every past LaneLock puzzle. A day's answers appear here once it's over (midnight UTC), so today's puzzles stay unspoiled.</p>
     <ul class="days">${rows}</ul>`});
@@ -189,7 +197,7 @@ td{vertical-align:top}
 // ---------- build ----------
 const versions = await getJSON("https://ddragon.leagueoflegends.com/api/versions.json");
 if (Array.isArray(versions) && versions[0]) DDV = versions[0];
-const today = new Date().toISOString().slice(0, 10), days = [];
+const today = process.env.ARCHIVE_TODAY || new Date().toISOString().slice(0, 10), days = [];   // ARCHIVE_TODAY: for previews only
 for (let d = FIRST_DAY; d < today; d = day(d, 1)) days.push(d);
 let written = 0;
 for (let k = 0; k < days.length; k++) {
