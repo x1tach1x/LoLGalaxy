@@ -21,7 +21,7 @@ const ALIASES = {
   "Renata Glasc": ["Renata", "Glasc"], "Kai'Sa": ["Kai'Sa", "Kaisa"], "Kog'Maw": ["Kog'Maw", "Kog"],
   "Rek'Sai": ["Rek'Sai"], "Vel'Koz": ["Vel'Koz"], "Cho'Gath": ["Cho'Gath"], "Kha'Zix": ["Kha'Zix"],
   "K'Sante": ["K'Sante"], "Bel'Veth": ["Bel'Veth"], "Wukong": ["Wukong", "Monkey King"], "LeBlanc": ["LeBlanc", "Leblanc", "Emilia"],
-  "Lulu": ["Lulu", "Pix"], "Nidalee": ["Nidalee"], "Kindred": ["Kindred", "Lamb", "Wolf"], "Annie": ["Annie", "Tibbers"],
+  "Lulu": ["Lulu", "Pix"], "Lux": ["Lux", "Luxanna", "Crownguard"], "Garen": ["Garen"], "Nidalee": ["Nidalee"], "Kindred": ["Kindred", "Lamb", "Wolf"], "Annie": ["Annie", "Tibbers"],
   "Ivern": ["Ivern", "Bramblefoot", "Daisy"], "Yorick": ["Yorick"], "Zilean": ["Zilean"], "Hwei": ["Hwei"],
   "Mordekaiser": ["Mordekaiser", "Mord"], "Fiddlesticks": ["Fiddlesticks", "Fiddle"], "Heimerdinger": ["Heimerdinger", "Heimer", "Cecil"],
   "Blitzcrank": ["Blitzcrank", "Blitz"], "Gangplank": ["Gangplank", "GP"], "Jhin": ["Jhin", "Khada"], "Rell": ["Rell"],
@@ -35,7 +35,7 @@ const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function redact(text, name){
   const tokens = [...new Set([name, ...words(name), ...(ALIASES[name] || [])])].sort((a, b) => b.length - a.length);
   let out = text;
-  for (const t of tokens) out = out.replace(new RegExp(`(?<![A-Za-z'])${escRe(t)}(?![A-Za-z])`, "gi"), "▢▢▢");
+  for (const t of tokens) out = out.replace(new RegExp(`(?<![A-Za-z'])${escRe(t)}(?:s(?![A-Za-z]))?(?![A-Za-z])`, "gi"), "▢▢▢");
   return {out, leaked: tokens.filter(t => t.length >= 3 && out.toLowerCase().includes(t.toLowerCase()))};
 }
 const clean = html => html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
@@ -81,6 +81,9 @@ for (const c of Object.values(full).sort((a, b) => a.name.localeCompare(b.name))
   const name = c.name, ours = E.CHAMPS[name];
   const lore = passage(c.lore || c.blurb, name);
   const check = redact(lore, name);
+  for (const [what, text] of [["passive", c.passive.name], ["ultimate", c.spells[3].name]]) {
+    const r = redact(text, name); if (r.leaked.length) problems.push(`${name}: name still visible in ${what}`);
+  }
   if (!lore || check.leaked.length) problems.push(`${name}: ${!lore ? "no lore passage" : "name still visible: " + check.leaked.join(", ")}`);
   const ln = lanes(name), cls = ours ? (E.CLASS_NAME[ours.cls] || "") : "";
   champs.push({
@@ -88,8 +91,8 @@ for (const c of Object.values(full).sort((a, b) => a.name.localeCompare(b.name))
     lore,
     facts: facts(c),
     role: ln.length ? `Plays ${list(ln)}${cls ? ` as ${/^[AEIOU]/.test(cls) ? "an" : "a"} ${cls.toLowerCase()}` : ""}` : (cls ? `${/^[AEIOU]/.test(cls) ? "An" : "A"} ${cls.toLowerCase()}` : c.tags.join(" and ")),
-    passive: c.passive.name,
-    ult: c.spells[3].name,
+    passive: redact(c.passive.name, name).out,
+    ult: redact(c.spells[3].name, name).out,
     // for the hints on wrong guesses
     lanes: ln, cls, ranged: c.stats.attackrange > 250, partype: c.partype || "None"
   });
