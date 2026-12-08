@@ -1,0 +1,44 @@
+# Rebuilds the clue data for "Guess the champion" (guess/data.json) from Riot's Data Dragon.
+# Runs when the builder changes, once a week (to pick up new champions and patches), and from
+# the Actions tab: "Build champion clues" > Run workflow.
+name: Build champion clues
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 5 * * 3"
+  push:
+    branches: [main]
+    paths:
+      - tools/build_champions.mjs
+      - .github/workflows/champions.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: champions
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build clues
+        run: node tools/build_champions.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish
+        run: |
+          git add guess/data.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Champion clues: update from Data Dragon"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
