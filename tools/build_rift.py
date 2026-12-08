@@ -31,6 +31,15 @@ CANDIDATES = [
     # Riot's official image server
     f"https://ddragon.leagueoflegends.com/cdn/{version}/img/map/map11.png",
 ]
+if "--review" in sys.argv:   # list the map art in the game files, to find sharper sources
+    for d in ["game/assets/maps/info/map11/", "game/levels/map11/info/", "game/assets/maps/particles/sr/",
+              "plugins/rcp-be-lol-game-data/global/default/assets/maps/", "plugins/rcp-fe-lol-static-assets/global/default/images/"]:
+        try:
+            items = json.loads(get("https://raw.communitydragon.org/json/latest/" + d))
+            names = [f"{i['name']} ({i.get('size', '?')})" for i in items if i.get("type") == "file" and any(k in i["name"].lower() for k in ("map", "minimap", "rift", "sr"))]
+            print(f"  [{d}] " + (", ".join(names[:40]) or "(no map files)"))
+        except Exception as e:
+            print(f"  [{d}] listing failed: {e}")
 best = None
 for url in CANDIDATES:
     try:
