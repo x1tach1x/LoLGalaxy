@@ -1,14 +1,9 @@
 # Builds the map image and spots for RiftGuessr (rift/map.jpg, rift/spots.json).
-# Runs when the builder changes, and from the Actions tab: "Build Rift map" > Run workflow.
+# RiftGuessr is shelved: this only runs by hand from the Actions tab ("Build Rift map" > Run workflow).
 name: Build Rift map
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - tools/build_rift.py
-      - .github/workflows/rift.yml
 
 permissions:
   contents: write
@@ -27,7 +22,7 @@ jobs:
       - name: Build map and spots
         run: |
           pip install --quiet pillow
-          python3 tools/build_rift.py --review | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/build_rift.py | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Publish
         run: |
