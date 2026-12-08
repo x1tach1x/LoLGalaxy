@@ -1,0 +1,39 @@
+# Builds the map image and spots for RiftGuessr (rift/map.jpg, rift/spots.json).
+# Runs when the builder changes, and from the Actions tab: "Build Rift map" > Run workflow.
+name: Build Rift map
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/build_rift.py
+      - .github/workflows/rift.yml
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build map and spots
+        run: |
+          pip install --quiet pillow
+          python3 tools/build_rift.py | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish
+        run: |
+          git add rift
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "RiftGuessr: update map and spots"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
