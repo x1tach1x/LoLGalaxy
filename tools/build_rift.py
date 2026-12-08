@@ -36,6 +36,9 @@ for url in CANDIDATES:
     try:
         img = Image.open(io.BytesIO(get(url))).convert("RGB")
         print(f"  {img.width}x{img.height}  {url}")
+        if "--review" in sys.argv:   # keep every source for a side-by-side look
+            (ROOT / "rift" / "review").mkdir(parents=True, exist_ok=True)
+            img.save(ROOT / "rift" / "review" / (url.rstrip("/").split("/")[-1].rsplit(".", 1)[0] + ".jpg"), quality=90)
         if best is None or img.width > best[0].width:
             best = (img, url)
     except Exception as e:

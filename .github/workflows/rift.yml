@@ -27,7 +27,7 @@ jobs:
       - name: Build map and spots
         run: |
           pip install --quiet pillow
-          python3 tools/build_rift.py | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/build_rift.py --review | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Publish
         run: |
