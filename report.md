@@ -1,16 +1,16 @@
 # LaneLock data collector
 
-Games counted so far, by game version: 16.21: 3,412, 16.22: 163,835, 16.23: 226,011, 16.24: 23,258.
+Games counted so far, by game version: 16.21: 3,412, 16.22: 163,835, 16.23: 243,021, 16.24: 44,126.
 
 ## Version 16.24
 
-- 23,258 games (euw1: 7,784, kr: 8,427, na1: 7,047)
-- 13,674 lane matchups seen: 374 with 50+ games, 16 with 200+, 0 with 1,000+
+- 44,126 games (euw1: 15,009, kr: 16,137, na1: 12,980)
+- 17,084 lane matchups seen: 1,056 with 50+ games, 84 with 200+, 1 with 1,000+
 
 ## Version 16.23
 
-- 226,011 games (euw1: 79,572, kr: 82,800, na1: 63,639)
-- 26,749 lane matchups seen: 4,349 with 50+ games, 1,387 with 200+, 89 with 1,000+
+- 243,021 games (euw1: 84,910, kr: 88,022, na1: 70,089)
+- 27,303 lane matchups seen: 4,563 with 50+ games, 1,508 with 200+, 105 with 1,000+
 
 ## Version 16.22
 
@@ -19,34 +19,34 @@ Games counted so far, by game version: 16.21: 3,412, 16.22: 163,835, 16.23: 226,
 
 ## Compared with the game's current numbers (LoLalytics, patch 26.22, Emerald+)
 
-Matchups with 100+ of our games that the game also has: 1,816.
+Matchups with 100+ of our games that the game also has: 318.
 
-- Correlation: 0.44 (1.00 would be identical)
-- Average difference: 3.05 win-rate points
-- Same favourite in 70% of matchups that aren't close to even
+- Correlation: 0.32 (1.00 would be identical)
+- Average difference: 3.37 win-rate points
+- Same favourite in 65% of matchups that aren't close to even
 
 Biggest disagreements among matchups with 400+ of our games (smaller samples are mostly noise):
 
 | Lane | Matchup | Ours | Current | Our games |
 |---|---|---|---|---|
-| mid | Orianna vs Yasuo | 56.0% | 47.5% | 407 |
-| top | Aatrox vs Gangplank | 42.2% | 50.8% | 405 |
-| support | Milio vs Thresh | 41.3% | 49.5% | 436 |
-| adc | Yunara vs Zeri | 50.0% | 42.3% | 1,346 |
-| adc | Sivir vs Yunara | 45.5% | 52.8% | 516 |
-| top | K'Sante vs Renekton | 53.2% | 46.4% | 408 |
-| adc | Corki vs Jinx | 54.6% | 47.8% | 603 |
-| jungle | Hecarim vs Qiyana | 51.3% | 57.9% | 618 |
-| jungle | Cho'Gath vs Lee Sin | 47.8% | 54.2% | 494 |
-| mid | Galio vs Yone | 53.8% | 47.5% | 595 |
+| adc | Corki vs Ezreal | 50.3% | 52.5% | 593 |
+| support | Lulu vs Nautilus | 48.9% | 51.0% | 425 |
+| adc | Caitlyn vs Jhin | 45.1% | 47.1% | 426 |
+| adc | Corki vs Jhin | 52.9% | 51.0% | 770 |
+| support | Alistar vs Nautilus | 52.5% | 54.0% | 463 |
+| adc | Jhin vs Yunara | 49.6% | 50.7% | 579 |
+| adc | Ezreal vs Jhin | 46.6% | 45.8% | 1,142 |
+| adc | Jhin vs Zeri | 48.1% | 47.3% | 514 |
+| adc | Ezreal vs Kai'Sa | 44.7% | 45.4% | 760 |
+| support | Lulu vs Nami | 48.4% | 48.9% | 409 |
 
-## Best champions by role (16.23, regularly played picks only)
+## Best champions by role (16.24, regularly played picks only)
 
-- **top:** Poppy 53.2% (2,723), Fiora 52.4% (12,023), Tryndamere 52.4% (5,969), Warwick 52.1% (3,082), Darius 52.0% (11,605)
-- **jungle:** Zyra 53.0% (7,549), Ivern 52.9% (3,986), Nidalee 52.9% (11,658), Udyr 52.3% (4,131), Rek'Sai 52.3% (6,381)
-- **mid:** Annie 52.9% (6,046), Zoe 52.6% (7,641), Riven 52.6% (2,468), Vel'Koz 52.4% (2,830), Qiyana 52.3% (4,899)
-- **adc:** Vel'Koz 55.4% (4,119), Karthus 53.6% (3,456), Aurelion Sol 53.6% (2,730), Hwei 52.8% (3,568), Yasuo 52.8% (4,846)
-- **support:** Alistar 52.3% (26,434), Rell 52.3% (15,443), Elise 52.0% (3,829), Maokai 52.0% (4,307), Taric 51.9% (3,501)
+- **top:** Anivia 56.6% (553), Quinn 53.3% (525), Fiora 52.9% (2,624), Shen 52.6% (1,365), Darius 52.2% (2,086)
+- **jungle:** Nunu & Willump 54.3% (1,149), Bel'Veth 54.0% (1,214), Zyra 53.8% (1,564), Udyr 53.7% (758), Nidalee 53.4% (2,424)
+- **mid:** Riven 53.1% (603), Qiyana 52.8% (944), Hwei 52.7% (1,584), Vel'Koz 52.7% (537), Cassiopeia 52.7% (923)
+- **adc:** Karthus 56.7% (637), Hwei 55.2% (824), Aurelion Sol 53.3% (735), Yasuo 52.9% (1,004), Taliyah 52.8% (702)
+- **support:** Maokai 55.8% (824), Poppy 53.7% (1,188), Rell 52.8% (3,144), Taric 52.8% (693), Senna 52.6% (2,715)
 
-To use this data in the game: `python3 tools/update_data.py --matchups <state>/rows-16.23.txt --source "Riot API, patch 26.23, Emerald+"`
+To use this data in the game: `python3 tools/update_data.py --matchups <state>/rows-16.24.txt --source "Riot API, patch 26.24, Emerald+"`
 Only do this once LaneLock has an approved production API key.
