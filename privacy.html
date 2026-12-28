@@ -25,7 +25,7 @@
   <nav class="site-nav" aria-label="Site"><a class="home" href="./">Lane<span>Lock</span></a><span class="links"><a href="./">Puzzles</a><a href="how-it-works.html">How it works</a><a href="about.html">About</a></span></nav>
   <main>
   <h1>Privacy policy</h1>
-  <p class="muted">Last updated November 15, 2026</p>
+  <p class="muted">Last updated December 28, 2026</p>
 
   <p>LaneLock (lanelock.net) is a free fan-made set of daily puzzles for League of Legends players. This page explains what information the site uses and why.</p>
 
@@ -37,6 +37,9 @@
 
   <h2>Community stats</h2>
   <p>When you finish the daily LaneLock draft, the site sends whether you won or lost, and your draft's win chance, to our stats counter (a Cloudflare Worker) so we can show how the community did that day and how your draft ranked. Neither is linked to you. To count each player only once per day, the counter stores a one-way hash of your IP address combined with the date. Your actual IP address isn't stored, and the hash can't be turned back into it.</p>
+
+  <h2>Visitor statistics</h2>
+  <p>We use Cloudflare Web Analytics to see how many people visit, which pages they open, which site sent them, and general details such as country, browser and device type. Your browser sends this information to Cloudflare when a page loads. It doesn't use cookies, and we only see totals, not individual visitors.</p>
 
   <h2>Advertising</h2>
   <p>This site may show ads from Google AdSense. Google and its partners use cookies to serve ads based on your visits to this and other websites. You can learn how Google uses this information at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a> and turn off personalized ads at <a href="https://adssettings.google.com">adssettings.google.com</a>. Visitors in the European Economic Area, the UK and Switzerland are asked for consent before personalized ads are shown.</p>
@@ -65,5 +68,6 @@
   </footer>
 </div>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));</script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e39fedda004f4e72bb7db5fbbf110e85"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
