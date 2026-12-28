@@ -59,3 +59,10 @@ footer.site .links a{color:var(--blue,#4EA1DF);padding:6px 0;display:inline-bloc
 .howto p{margin:0 0 12px;max-width:68ch}
 .howto ul{margin:0 0 12px;padding-left:20px;max-width:66ch}
 .howto li{margin:5px 0}
+
+/* the daily streak shared by all four puzzles */
+.dstreak{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 18px;padding:12px 16px;border:1px solid var(--rule,#2A4560);border-radius:12px;background:var(--deck,#16283B);text-align:left}
+.dstreak b{font:700 24px/1.1 var(--cond,"Arial Narrow",sans-serif);color:var(--text,#E9EEF3)}
+.dstreak.on b{color:var(--gold,#E7B53C)}
+.dstreak span{color:var(--soft,#C9D4DF);font-size:15px;line-height:1.4}
+#me .dstreak{margin:16px 0 0}

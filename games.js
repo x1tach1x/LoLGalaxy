@@ -22,14 +22,54 @@
      status(){ const s = read("cp:daily:" + today()), n = count(s && s.picks), pts = Math.max(0, Math.floor(Number(s && s.score) || 0));
        return n >= 5 ? {done: true, text: `You scored ${pts}/500 today`} : {done: false, started: n > 0, text: n ? `${n} of 5 rounds played today` : "Five enemies are waiting"}; }}
   ];
+  // Days in a row with at least one daily puzzle finished, shared by all four puzzles.
+  // Worked out from the saved results, so days played before this existed count too.
+  // Kept as {cur, best, last}: a run of `cur` days ending on `last`.
+  const DAY = 864e5, isDay = d => typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d) && !isNaN(Date.parse(d));
+  const shift = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * DAY).toISOString().slice(0, 10);
+  function finishedDays(){
+    const days = new Set(), t = today();
+    const run = r => { if (r && isDay(r.last)) for (let i = 0, n = Math.min(3650, Math.floor(Number(r.cur) || 0)); i < n; i++) days.add(shift(r.last, -i)); };
+    run(read("lanelock:streak")); run(read("leaguesim:dstreak"));
+    const d = read("leaguesim:daily"); if (d && isDay(d.date) && typeof d.win === "boolean") days.add(d.date);
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const m = /^(wwl|gtc|cp):daily:(.+)$/.exec(localStorage.key(i));
+        if (!m || !isDay(m[2]) || days.has(m[2])) continue;
+        const r = read(m[0]); if (!r) continue;
+        // the first lane sets had ten matchups and didn't save a size
+        const done = m[1] === "wwl" ? count(r.answers) >= (Number(r.n) || 10) : m[1] === "gtc" ? !!r.solved || count(r.guesses) >= 6 : count(r.picks) >= 5;
+        if (done) days.add(m[2]);
+      }
+    } catch(e) {}
+    days.forEach(x => { if (x > t) days.delete(x); });
+    return days;
+  }
+  // {cur, best, today}: today says whether a puzzle has been finished today
+  function streak(){
+    const days = finishedDays(), t = today(), old = read("lanelock:streak"), ds = read("leaguesim:dstreak");
+    let best = Math.max(0, Math.floor(Number(old && old.best) || 0), Math.floor(Number(ds && ds.best) || 0)), cur = 0, prev = "", last = "";
+    [...days].sort().forEach(d => { cur = prev && shift(prev, 1) === d ? cur + 1 : 1; best = Math.max(best, cur); prev = last = d; });
+    if (last && !(old && old.cur === cur && old.best === best && old.last === last)) try { localStorage.setItem("lanelock:streak", JSON.stringify({cur, best, last})); } catch(e) {}
+    return {cur: last === t || last === shift(t, -1) ? cur : 0, best, today: last === t};
+  }
+  function streakText(s){
+    if (!s.cur) return "";
+    if (!s.today) return "Finish any puzzle today to keep it going.";
+    return s.cur === 1 ? "Finish any puzzle tomorrow to make it two." : s.cur >= s.best ? "That's your longest yet. Come back tomorrow to extend it." : `Your longest is ${s.best} days. Come back tomorrow to extend it.`;
+  }
+  function streakHTML(){
+    const s = streak(); if (!s.cur) return "";
+    return `<p class="dstreak${s.today ? " on" : ""}"><b>${s.cur}-day streak</b> <span>${streakText(s)}</span></p>`;
+  }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   // Cards for the games you haven't finished today (never the current one).
   // Once every game is done, a short note instead.
   function moreHTML(currentId){
     const left = GAMES.filter(g => g.id !== currentId).map(g => ({g, s: g.status()})).filter(x => !x.s.done);
-    if (!left.length) return `<section class="moregames" aria-label="More daily puzzles"><h3>That's every puzzle for today</h3>`
+    if (!left.length) return `<section class="moregames" aria-label="More daily puzzles">${streakHTML()}<h3>That's every puzzle for today</h3>`
       + `<p class="alldone">You've played all of LaneLock's daily puzzles. New ones start at midnight UTC.</p></section>`;
-    return `<section class="moregames" aria-label="More daily puzzles"><h3>Still to play today</h3>${left.map(({g, s}) =>
+    return `<section class="moregames" aria-label="More daily puzzles">${streakHTML()}<h3>Still to play today</h3>${left.map(({g, s}) =>
       `<a class="xgame" href="${g.href}"><span class="xg-t">${ICON[g.id]}${esc(g.name)}</span><span class="xg-d">${esc(g.desc)}</span>`
       + `<span class="xg-s">${esc(s.text)}</span><span class="xg-go">${s.started ? "Keep going" : "Play"}</span></a>`).join("")}</section>`;
   }
@@ -54,7 +94,8 @@
     document.querySelectorAll("[data-puzzles]").forEach(el => { el.innerHTML = switcherHTML(el.dataset.puzzles); });
   }
   mountSwitcher();
+  streak(); // record any finished day from saved results
   // keep the ticks current when a puzzle is finished on this page or in another tab
   addEventListener("storage", mountSwitcher);
-  window.LaneLockGames = {GAMES, ICON, moreHTML, switcherHTML, refreshSwitcher: mountSwitcher, status: id => GAMES.find(g => g.id === id).status()};
+  window.LaneLockGames = {streak, streakHTML, GAMES, ICON, moreHTML, switcherHTML, refreshSwitcher: mountSwitcher, status: id => GAMES.find(g => g.id === id).status()};
 })();

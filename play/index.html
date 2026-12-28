@@ -1312,7 +1312,7 @@ function render(fresh){
   if (window.LaneLockGames) LaneLockGames.refreshSwitcher();
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === S.mode)));
   const st = store.stats(S.mode), un = S.mode === "unlimited";
-  const ds = store.dayStreak();
+  const ds = LaneLockGames.streak(); // shared by all four puzzles
   $("#stats").setAttribute("aria-label", un ? "Your unlimited stats" : "Your daily stats");
   $("#stats").innerHTML = `<span class="who">${un ? "Unlimited" : "Daily"}</span><div><b>${st.played}</b>played</div><div><b>${st.played?Math.round(st.wins/st.played*100):0}%</b>won</div><div><b>${st.streak}</b>win streak</div>`
     + (un ? `<div><b>${st.best}</b>best streak</div>` : `<div><b>${ds.cur}</b>day streak</div>`);
@@ -1640,7 +1640,7 @@ function resultsHTML(res){
       <div class="kpi split" title="Scoring points. Positive numbers favour you; together they make your win chance."><b><span class="${lanePts>=0?"pos":"neg"}">${sign(lanePts)}</span> <small>lanes</small> <span class="${compPts>=0?"pos":"neg"}">${sign(compPts)}</span> <small>comp</small></b>where it came from</div>
       <div class="kpi"><b>${fmtTime(res.dur)}</b>game length</div><div class="kpi"><b>${res.kills[0]}–${res.kills[1]}</b>kills</div></div></div>
     ${S.mode==="daily" ? `<p class="community" id="community"${S.community ? "" : " hidden"}>${communityHTML()}</p><p class="next countdown">Next daily draft in <b id="cd">${fmtCountdown(msToNextDaily())}</b></p>` : ""}
-    ${S.mode==="past" ? `<p class="next">This was Daily #${dailyNumber(S.date)} from ${esc(fmtDay(S.date))}. Past dailies count toward your win streak, but not your day streak.</p>` : ""}
+    ${S.mode==="past" ? `<p class="next">This was Daily #${dailyNumber(S.date)} from ${esc(fmtDay(S.date))}. Past dailies count toward your win streak, but not your daily streak.</p>` : ""}
     <div class="actions">${S.mode==="unlimited"
       ? `<button type="button" class="btn" data-act="again">Play again</button><button type="button" class="btn ghost" data-act="share">Share result</button>`
       : `<button type="button" class="btn" data-act="share">Share result</button>${nextPast() ? `<button type="button" class="btn ghost" data-past="${nextPast()}">Play #${dailyNumber(nextPast())}</button>` : ""}<button type="button" class="btn ghost" data-act="unlimited">Play unlimited</button>`}</div>
@@ -1671,7 +1671,7 @@ function shareText(){
   const grid = order.map(locked => ROLES.map(x => x.key === locked ? sq[verdict(locked)] : "⬛").join("")).join("\n");
   const name = S.date ? `LaneLock #${dailyNumber(S.date)}` : S.hard ? "LaneLock Hard" : "LaneLock";
   const head = `${name} ${r.win ? "🏆" : "❌"} ${Math.round(r.prob*100)}%`;
-  const st = store.stats(S.mode), days = store.dayStreak().cur, bits = [];
+  const st = store.stats(S.mode), days = LaneLockGames.streak().cur, bits = [];
   if (S.mode === "daily" && days >= 2) bits.push(`📅 ${days}`);
   if (st.streak >= 2) bits.push(`🔥 ${st.streak}`);
   const b = S.mode === "daily" ? beatPct() : null;

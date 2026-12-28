@@ -1,7 +1,7 @@
 // LaneLock service worker: lets the site install as an app and open offline.
 // Pages are fetched from the network first, so players always get the latest version;
 // the cached copy is only used when there's no connection.
-const CACHE = "lanelock-v5";
+const CACHE = "lanelock-v6";
 const SHELL = ["/", "/play/", "/matchups/", "/matchups/data.json", "/matchups/daily.js", "/guess/", "/guess/data.json", "/guess/daily.js", "/counter/", "/counter/data.json", "/counter/daily.js", "/games.js", "/quiz.css", "/how-it-works.html", "/about.html", "/pages.css", "/favicon.svg", "/icon-192.png"];
 
 self.addEventListener("install", e => {
